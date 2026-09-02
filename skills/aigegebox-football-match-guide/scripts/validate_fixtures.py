@@ -12,7 +12,8 @@ from typing import Any
 
 
 STATUS_VALUES = {"confirmed", "scheduled", "tbd", "postponed", "cancelled", "unconfirmed", "finished", "completed", "played"}
-BROADCAST_STATUS_VALUES = {"confirmed", "scheduled", "tbd", "changed"}
+BROADCAST_STATUS_VALUES = {"confirmed", "scheduled", "recheck", "pending", "tbd", "changed"}
+MEDIA_TYPE_VALUES = {"video", "audio", "text", "interactive", "unknown"}
 TYPE_VALUES = {
     "domestic-league", "domestic-cup", "league-cup", "continental", "super-cup",
     "club-world", "friendly", "playoff", "qualifier",
@@ -76,6 +77,14 @@ def validate(payload: Any) -> dict[str, Any]:
                 errors.append(f"{prefix}的已确认转播缺少来源。")
             if not broadcast.get("platform") and b_status != "tbd":
                 warnings.append(f"{prefix}转播项没有平台名称。")
+            media_type = broadcast.get("mediaType", "unknown")
+            if media_type not in MEDIA_TYPE_VALUES:
+                errors.append(f"{prefix}转播媒体类型不受支持：{media_type}")
+            if media_type == "video" and any(
+                term in f"{broadcast.get('platform', '')} {broadcast.get('channel', '')} {broadcast.get('note', '')}"
+                for term in ("互动直播", "图文直播", "文字直播", "比分直播", "数据直播")
+            ):
+                errors.append(f"{prefix}转播标记为 video，但文字说明显示它不是视频直播。")
     if not payload.get("lastCheckedAt"):
         warnings.append("没有 lastCheckedAt，海报无法准确显示数据检查时间。")
     if not payload.get("sourceMode"):

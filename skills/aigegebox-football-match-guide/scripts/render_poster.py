@@ -14,18 +14,20 @@ from pathlib import Path
 from typing import Any
 
 from qr_code import qr_matrix
-from poster.classic_layout import render_competition_grid
+from poster.broadcasts import broadcast_labels, fixture_broadcast
+from poster.classic_layout import group_fixtures_by_month, render_competition_grid
 from poster.output import (
     rasterizer_install_hint,
     rasterizer_name,
     write_html,
     write_scaled_png,
 )
-from poster.registry import build_registry, specs_for_section
+from poster.registry import build_registry, short_label_for, specs_for_section
+from check_fixture_freshness import audit_freshness
 
 
 FONT = "Arial, PingFang SC, Microsoft YaHei, sans-serif"
-DEFAULT_QR_URL = "http://www.wenxueaigege.com?from=football-match-guide"
+DEFAULT_QR_URL = "http://www.wenxueaigege.com"
 DEFAULT_SITE_URL = "http://www.wenxueaigege.com"
 TYPE_LABELS = {
     "domestic-league": "联赛",
@@ -185,21 +187,6 @@ def fixture_date(fixture: dict[str, Any]) -> str:
     return format_short_date(value) if isinstance(value, str) and len(value) >= 10 else "待定"
 
 
-def fixture_broadcast(fixture: dict[str, Any]) -> str:
-    items = []
-    for item in fixture.get("broadcasts", []):
-        if not isinstance(item, dict) or item.get("region", "CN-mainland") != "CN-mainland":
-            continue
-        if item.get("status") == "tbd":
-            continue
-        label = item.get("platform", "")
-        if item.get("channel"):
-            label = f"{label} · {item['channel']}" if label else item["channel"]
-        if label:
-            items.append(label)
-    return " / ".join(items) if items else "转播待定"
-
-
 def reference_date(payload: dict[str, Any], override: str = "") -> str:
     return override or payload.get("asOfDate") or payload.get("lastCheckedAt") or date.today().isoformat()
 
@@ -337,38 +324,32 @@ def fixture_sort_key(name: str, fixture: dict[str, Any], index: int) -> tuple[in
 
 
 def display_broadcast(fixture: dict[str, Any]) -> str:
-    labels = []
-    for item in fixture.get("broadcasts", []):
-        if not isinstance(item, dict) or item.get("region", "CN-mainland") != "CN-mainland":
-            continue
-        if item.get("status") == "tbd":
-            continue
-        label = item.get("platform") or ""
-        if item.get("channel"):
-            label = f"{label}/{item['channel']}" if label else item["channel"]
-        if label:
-            labels.append(label)
-    return " / ".join(labels) if labels else "转播待定"
+    return fixture_broadcast(fixture)
 
 
 def display_card_tag(fixture: dict[str, Any]) -> str:
-    tags = {
-        "Premier League": "联赛",
-        "FA Community Shield": "社区盾",
-        "EFL Cup": "联赛杯",
-        "FA Cup": "足总杯",
-        "UEFA Champions League": "欧冠",
-        "Emirates Cup": "酋长杯",
-        "Official Friendlies": "友谊赛",
-        "La Liga": "西甲",
-        "Copa del Rey": "国王杯",
-        "Supercopa de España": "西超杯",
-        "Bundesliga": "德甲",
-        "DFB-Pokal": "德国杯",
-        "Franz Beckenbauer Supercup": "超级杯",
-        "Telekom Cup": "电信杯",
-    }
-    return tags.get(fixture.get("competition"), TYPE_LABELS.get(fixture.get("competitionType"), "赛事"))
+    return str(
+        fixture.get("_competitionLabel")
+        or fixture.get("competitionLabel")
+        or short_label_for(
+            str(fixture.get("competition") or ""),
+            str(fixture.get("competitionType") or ""),
+        )
+    )
+
+
+def fixture_is_conditional_round(fixture: dict[str, Any]) -> bool:
+    if fixture.get("status") != "tbd":
+        return False
+    competition = str(fixture.get("competition") or "")
+    stage = str(fixture.get("stage") or "")
+    if competition == "UEFA Champions League":
+        return not stage.startswith("Matchday ")
+    if competition == "EFL Cup":
+        return stage != "第三轮"
+    if competition == "FA Cup":
+        return stage != "第三轮"
+    return False
 
 
 def venue_color(fixture: dict[str, Any], palette: dict[str, str]) -> str:
@@ -400,6 +381,57 @@ def classic_match_card(parts: list[str], fixture: dict[str, Any], x: int, y: int
         rect(parts, x + width - pill_width - 10, y + 9, pill_width, 21, palette["gold"], 10)
         text(parts, x + width - pill_width / 2 - 10, y + 24, tag, 11, palette["dark"], "700", "middle")
     text(parts, x + width - 14, y + 55, display_short_location(fixture)[:16], 11, palette["muted"], "400", "end")
+
+
+def classic_monthly_match_card(parts: list[str], fixture: dict[str, Any], x: int, y: int, width: int, palette: dict[str, str]) -> None:
+    height = 82
+    rect(parts, x, y, width, height, palette["cream"], 5, palette["red"])
+    rect(parts, x, y, 148, height, palette["dark"], 5)
+    date_size = 11 if fixture.get("dateLabel") else 14
+    text(parts, x + 10, y + 27, display_card_date(fixture), date_size, "#ffffff", "700")
+    pending_date = bool(fixture.get("dateLabel") and not fixture.get("date"))
+    time_label = fixture.get("time") or "时间待定"
+    if pending_date:
+        time_label = f"日期待定 · {time_label}"
+    text(parts, x + 10, y + 53, time_label[:14], 10, "#ffd98b")
+    opponent = str(fixture.get("opponent") or fixture.get("stage") or "对手待定")
+    stage = str(fixture.get("stage") or "")
+    opponent_pending = pending_date and (not fixture.get("opponent") or opponent == stage)
+    if opponent_pending:
+        opponent = stage or "轮次待定"
+    tag = display_card_tag(fixture)
+    pill_width = min(112, max(62, len(tag) * 15 + 20))
+    rect(parts, x + 164, y + 8, pill_width, 25, palette["gold"], 4)
+    text(parts, x + 164 + pill_width / 2, y + 26, tag, 13, palette["dark"], "700", "middle")
+    text(parts, x + 166, y + 54, opponent[:18], 17, palette["ink"], "700")
+    detail = display_broadcast(fixture)
+    if opponent_pending:
+        detail = "晋级后适用 · 对手待定" if fixture_is_conditional_round(fixture) else f"对手待定 · {detail}"
+    text(parts, x + 166, y + 74, detail[:24], 10, palette["muted"])
+    venue_location = f"{display_home_away(fixture)} · {display_short_location(fixture)}"
+    text(parts, x + width - 12, y + 74, venue_location[:18], 10, palette["muted"], "400", "end")
+
+
+def classic_monthly_section(parts: list[str], y: int, fixtures: list[dict[str, Any]], palette: dict[str, str], team: dict[str, Any], season: str = "") -> int:
+    """Render one season timeline where months, not competitions, are the sections."""
+    registry = build_registry(fixtures, team)
+    labels = {spec.name: spec.label for spec in registry}
+    prepared = []
+    for fixture in fixtures:
+        item = dict(fixture)
+        name = str(item.get("competition") or "")
+        item["_competitionLabel"] = labels.get(name) or short_label_for(
+            name,
+            str(item.get("competitionType") or ""),
+        )
+        prepared.append(item)
+    for month, month_items in group_fixtures_by_month(prepared, season):
+        y = classic_month_bar(parts, y, display_month(month), len(month_items), palette)
+        for index in range(0, len(month_items), 2):
+            for column, fixture in enumerate(month_items[index:index + 2]):
+                classic_monthly_match_card(parts, fixture, 32 + column * 508, y, 492, palette)
+            y += 90
+    return y + 10
 
 
 def classic_fixture_groups(fixtures: list[dict[str, Any]], competition_type: str | None = None, competition: str | None = None) -> list[tuple[str, list[dict[str, Any]]]]:
@@ -529,7 +561,11 @@ def classic_broadcast_section(parts: list[str], y: int, fixtures: list[dict[str,
         for column, name in enumerate(row_names):
             x = 32 + column * 516
             rows = [fixture for fixture in fixtures if fixture.get("competition") == name]
-            channels = sorted({display_broadcast(fixture) for fixture in rows if display_broadcast(fixture) != "转播待定"})
+            channels = []
+            for fixture in rows:
+                for label in broadcast_labels(fixture, separator="/"):
+                    if label not in channels:
+                        channels.append(label)
             label = " / ".join(channels) if channels else "转播待定"
             rect(parts, x, y, 500, 43, palette["cream"], 4, palette["red"])
             text(parts, x + 16, y + 19, competition_label(name), 13, palette["dark"], "700")
@@ -565,6 +601,7 @@ def make_classic_svg(
     as_of: str = "",
     footer_url: str = DEFAULT_SITE_URL,
     footer_label: str = "格格的工具箱",
+    layout: str = "monthly",
 ) -> str:
     palette = classic_palette(team)
     checked_date = reference_date(payload, as_of)
@@ -573,10 +610,13 @@ def make_classic_svg(
     height = 260
     probe: list[str] = []
     y = 265
-    y = classic_opening_section(probe, y, fixtures, palette)
-    y = classic_league_section(probe, y, fixtures, palette, team)
-    y = classic_cup_section(probe, y, fixtures, palette, team)
-    y = classic_broadcast_section(probe, y, fixtures, palette, team)
+    if layout == "competition":
+        y = classic_opening_section(probe, y, fixtures, palette)
+        y = classic_league_section(probe, y, fixtures, palette, team)
+        y = classic_cup_section(probe, y, fixtures, palette, team)
+        y = classic_broadcast_section(probe, y, fixtures, palette, team)
+    else:
+        y = classic_monthly_section(probe, y, fixtures, palette, team, str(payload.get("season") or ""))
     height = y + 160
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{height}" viewBox="0 0 1080 {height}">']
     rect(parts, 0, 0, 1080, height, palette["red"])
@@ -600,13 +640,16 @@ def make_classic_svg(
     else:
         text(parts, 956, 130, team.get("nameEn") or "TEAM", 20, "#ffffff", "700", "middle")
     y = 225
-    y = classic_opening_section(parts, y, fixtures, palette)
-    y = classic_league_section(parts, y, fixtures, palette, team)
-    y = classic_cup_section(parts, y, fixtures, palette, team)
-    y = classic_broadcast_section(parts, y, fixtures, palette, team)
+    if layout == "competition":
+        y = classic_opening_section(parts, y, fixtures, palette)
+        y = classic_league_section(parts, y, fixtures, palette, team)
+        y = classic_cup_section(parts, y, fixtures, palette, team)
+        y = classic_broadcast_section(parts, y, fixtures, palette, team)
+    else:
+        y = classic_monthly_section(parts, y, fixtures, palette, team, str(payload.get("season") or ""))
     text(parts, 540, y + 30, f"数据来源：{source_summary(payload)}", 13, "#ffd98b", "400", "middle")
-    text(parts, 540, y + 52, f"转播安排以中国大陆当地实际播出为准 · 数据检查时间：{payload.get('lastCheckedAt') or '待补充'}", 12, "#ffd98b", "400", "middle")
-    text(parts, 540, y + 72, "详细来源与待确认项目见覆盖检查报告", 12, "#ffd98b", "400", "middle")
+    text(parts, 540, y + 52, f"视频渠道最后核验：{payload.get('lastCheckedAt') or '待补充'} · 标注“赛前复核”的渠道需临场确认", 12, "#ffd98b", "400", "middle")
+    text(parts, 540, y + 72, "日期、对手、场地或渠道未确认时显示待定 · 详细来源见覆盖检查报告", 12, "#ffd98b", "400", "middle")
     footer_y = y + 90
     rect(parts, 0, footer_y, 1080, 70, palette["deep"], 0)
     parts.append(f'<line x1="30" y1="{footer_y + 13}" x2="1050" y2="{footer_y + 13}" stroke="{palette["gold"]}" stroke-width="3"/>')
@@ -772,16 +815,21 @@ def main() -> int:
     parser.add_argument("input", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--team-profile", type=Path)
-    parser.add_argument("--qr-url", default=DEFAULT_QR_URL, help="二维码目标链接，默认带来源标记的格格工具箱主页")
+    parser.add_argument("--qr-url", default=DEFAULT_QR_URL, help="二维码目标链接，默认格格工具箱主页")
     parser.add_argument("--footer-url", default="", help="海报底部显示的网址；不填时默认显示格格工具箱主页")
     parser.add_argument("--footer-label", default="格格的工具箱", help="二维码和底部网址前的署名，默认格格的工具箱")
     parser.add_argument("--no-qr", action="store_true", help="不在输出中绘制二维码")
     parser.add_argument("--as-of", default="", help="近期比赛起算日期，默认使用 asOfDate 或 lastCheckedAt")
+    parser.add_argument("--layout", choices=("monthly", "competition"), default="monthly", help="海报主体布局，默认按月份统一展示")
     parser.add_argument("--png-scale", type=int, default=4, choices=range(1, 9), metavar="1-8", help="PNG 输出倍率，默认 4")
     parser.add_argument("--no-png", action="store_true", help="只生成 SVG/HTML，不生成 PNG")
     parser.add_argument("--allow-text-crest", action="store_true", help="仅内部排版草稿允许文字队徽占位；正式海报不要使用")
+    parser.add_argument("--allow-stale-data", action="store_true", help="仅离线排版回归允许跳过赛程新鲜度门禁；正式海报不要使用")
     args = parser.parse_args()
     payload = json.loads(args.input.read_text(encoding="utf-8"))
+    freshness = audit_freshness(payload, args.as_of or date.today().isoformat())
+    if not freshness["fresh"] and not args.allow_stale_data:
+        parser.error("赛程数据未通过生成前核验：" + "；".join(freshness["blockingIssues"]))
     profile = team_profile(payload, args.team_profile)
     try:
         require_official_crest(profile, args.allow_text_crest)
@@ -789,14 +837,15 @@ def main() -> int:
         parser.error(str(exc))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     qr_url = "" if args.no_qr else args.qr_url
-    footer_url = args.footer_url or (qr_url if qr_url else DEFAULT_SITE_URL)
+    # QR tracking URL and the human-readable footer URL are independent fields.
+    footer_url = args.footer_url or DEFAULT_SITE_URL
     try:
         if qr_url:
             qr_matrix(qr_url)
         qr_rendered = bool(qr_url)
     except ValueError:
         qr_rendered = False
-    poster = make_classic_svg(payload, profile, qr_url, args.as_of, footer_url, args.footer_label)
+    poster = make_classic_svg(payload, profile, qr_url, args.as_of, footer_url, args.footer_label, args.layout)
     poster_svg_path = args.output_dir / "season-poster.svg"
     poster_svg_path.write_text(poster, encoding="utf-8")
     write_html(args.output_dir / "season-poster.html", "赛季看球赛程", poster, esc)
@@ -824,9 +873,13 @@ def main() -> int:
         "season": payload.get("season", ""),
         "lastCheckedAt": payload.get("lastCheckedAt", ""),
         "asOfDate": reference_date(payload, args.as_of),
+        "layout": args.layout,
+        "fixtureFreshness": freshness,
         "qrUrl": qr_url,
         "qrUrlProvided": bool(qr_url),
         "qrRendered": qr_rendered,
+        "qrMode": "disabled" if args.no_qr else ("default" if args.qr_url == DEFAULT_QR_URL else "custom"),
+        "qrDisabledReason": "用户明确选择不挂链接" if args.no_qr else "",
         "qrPlacement": {"seasonPoster": "header-top-right"},
         "footerUrl": footer_url,
         "footerLabel": args.footer_label,
@@ -836,7 +889,7 @@ def main() -> int:
             "preserveAspectRatio": True,
             "rightsNote": profile.get("crestRightsNote", ""),
         },
-        "note": "本 Skill 只生成完整赛季长图；SVG 为矢量母版，默认同时生成 4 倍 PNG。二维码由 Skill 自带的标准库编码器生成。",
+        "note": "本 Skill 只生成完整赛季长图；SVG 为矢量母版，默认同时生成 4 倍 PNG。默认二维码指向 http://www.wenxueaigege.com，只有用户明确选择不挂链接时才关闭。",
     }
     (args.output_dir / "render-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"已生成海报：{args.output_dir}")

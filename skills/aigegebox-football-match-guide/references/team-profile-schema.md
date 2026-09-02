@@ -23,6 +23,7 @@
     {
       "name": "UEFA Champions League",
       "competitionType": "continental",
+      "label": "欧冠",
       "section": "cup",
       "layout": "split-rows",
       "showPending": true
@@ -36,6 +37,8 @@
   }
 }
 ```
+
+`competitionSpecs[].label` 是海报比赛卡使用的短标签，可选；未配置时使用赛事注册表的通用短标签，未知赛事保留规范化赛事名称。`section` 和 `layout` 只影响旧 `competition` 兼容模式，默认 `monthly` 布局不按赛事分区。
 
 颜色用于排版，不代表官方品牌授权。队徽资源规则固定为：先检查 `assets/` 中是否已有该球队的官方队徽，已有则直接复用；没有才从俱乐部官网获取并保存到 `assets/`。`crestSource` 必须是官网资源地址，`crestSourcePage` 必须记录官网页面，`crestRightsNote` 记录公开传播注意事项。官网资源无法核验时不得生成正式海报，也不得用文字盾牌替代；仅内部排版草稿可显式允许文字占位。
 

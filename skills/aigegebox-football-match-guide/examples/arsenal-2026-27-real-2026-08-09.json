@@ -14,12 +14,13 @@
   },
   "season": "2026/27",
   "region": "CN-mainland",
-  "lastCheckedAt": "2026-08-09",
-  "asOfDate": "2026-08-09",
-  "sourceMode": "official-current-plus-tbd-broadcast",
+  "lastCheckedAt": "2026-08-16",
+  "broadcastCheckedAt": "2026-08-16",
+  "asOfDate": "2026-08-16",
+  "sourceMode": "official-fixtures-plus-video-rights-and-listing-reference",
   "sourceTimeZone": "Europe/London",
   "displayTimeZone": "Asia/Shanghai",
-  "dataNote": "以 2026-08-09 为查询基准。官方来源确认的赛事日期、对阵和比赛窗口予以保留；杯赛/欧冠尚未确认的对手、日期、场地显示待定。中国大陆逐场转播未取得官方排期，不使用版权协议或用户参考海报推断，统一显示转播待定。北京时间按官方已公布时间或官方赛程窗口整理，可能因后续调整变化。",
+  "dataNote": "以 2026-08-16 为查询基准。海报只展示明确属于视频观看的渠道：英超保留咪咕视频赛事版权平台，社区盾保留用户当日核验的咪咕视频；互动、图文、文字和比分直播只保留在原始资料与覆盖报告中，不进入海报。具体场次和节目排期仍可能变化，视频渠道以中国大陆当地实际播出安排为准。",
   "expectedCompetitions": [
     "Premier League",
     "Emirates Cup",
@@ -91,6 +92,13 @@
       "url": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
       "checkedAt": "2026-08-09",
       "kind": "official-current-check"
+    },
+    {
+      "organization": "直播吧",
+      "scope": "2026-08-16 社区盾与近期足球赛事排期参考",
+      "url": "https://m.zhibo8.com",
+      "checkedAt": "2026-08-16",
+      "kind": "listing-reference"
     }
   ],
   "fixtures": [
@@ -111,7 +119,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-club"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4606700/premier-league-clubs-summer-2026-friendlies-and-tours",
@@ -137,7 +147,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-club"
         }
       ],
       "source": "https://www.realbetisbalompie.es/noticias/primer-equipo/el-real-betis-y-el-arsenal-se-enfrentaran-en-el-aviva-stadium-de-dublin-el-proximo-5-de-agosto-32296",
@@ -163,7 +175,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-club"
         }
       ],
       "source": "https://www.arsenal.com/news/dortmund-confirmed-emirates-cup-2026-opponents",
@@ -189,7 +203,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-club"
         }
       ],
       "source": "https://www.arsenal.com/tickets/arsenal/2026-Aug-12/como-1907",
@@ -212,10 +228,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
-          "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "status": "scheduled",
+          "source": "https://www.miguvideo.com/",
+          "sourceKind": "user-reference",
+          "updatedAt": "2026-08-16",
+          "note": "用户已核验咪咕视频提供本场直播；当前作为排期参考记录，具体节目页以咪咕赛前安排为准。",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -223,15 +241,20 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
           "platform": "CCTV5",
-          "status": "tbd",
-          "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "channel": "互动直播",
+          "status": "scheduled",
+          "source": "https://m.zhibo8.com",
+          "sourceKind": "listing-reference",
+          "updatedAt": "2026-08-16",
+          "note": "直播吧当前排期显示 CCTV5 互动直播；属于排期参考，不等于版权确认，赛前复核。",
+          "mediaType": "interactive"
         }
       ],
       "source": "https://www.arsenal.com/news/2026-community-shield-take-place-cardiff",
@@ -254,10 +277,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -265,7 +290,20 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
+        },
+        {
+          "region": "CN-mainland",
+          "platform": "直播吧",
+          "channel": "互动直播",
+          "status": "scheduled",
+          "source": "https://m.zhibo8.com",
+          "sourceKind": "listing-reference",
+          "updatedAt": "2026-08-16",
+          "note": "直播吧当前排期参考；页面按 8月22日展示，现有官方赛程按北京时间 8月21日整理，日期需赛前复核，不等于版权确认。",
+          "mediaType": "interactive"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -288,10 +326,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -299,7 +339,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -320,10 +362,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -331,7 +375,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -339,7 +385,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -362,10 +410,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -373,7 +423,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -395,10 +447,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -406,7 +460,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -427,10 +483,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -438,7 +496,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -461,10 +521,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -472,7 +534,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -493,10 +557,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -504,7 +570,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -527,10 +595,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -538,7 +608,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -546,7 +618,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -567,10 +641,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -578,7 +654,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -601,10 +679,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -612,7 +692,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -633,10 +715,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -644,7 +728,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -652,7 +738,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -675,10 +763,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -686,7 +776,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -708,10 +800,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -719,7 +813,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -727,7 +823,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -748,10 +846,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -759,7 +859,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -781,10 +883,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -792,7 +896,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -800,7 +906,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -823,10 +931,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -834,7 +944,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -856,10 +968,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -867,7 +981,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -888,10 +1004,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -899,7 +1017,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -921,10 +1041,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -932,7 +1054,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -955,10 +1079,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -966,7 +1092,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -987,10 +1115,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -998,7 +1128,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1021,10 +1153,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1032,7 +1166,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -1040,7 +1176,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1061,10 +1199,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1072,7 +1212,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -1080,7 +1222,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1103,10 +1247,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1114,7 +1260,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1135,10 +1283,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1146,7 +1296,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1169,10 +1321,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1180,7 +1334,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -1188,7 +1344,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1209,10 +1367,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1220,7 +1380,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1243,10 +1405,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1254,7 +1418,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         },
         {
           "region": "CN-mainland",
@@ -1262,7 +1428,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "official-broadcaster"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1283,10 +1451,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1294,7 +1464,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1317,10 +1489,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1328,7 +1502,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1349,10 +1525,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1360,7 +1538,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1383,10 +1563,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1394,7 +1576,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1415,10 +1599,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1426,7 +1612,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1449,10 +1637,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1460,7 +1650,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1481,10 +1673,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1492,7 +1686,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1515,10 +1711,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1526,7 +1724,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",
@@ -1547,10 +1747,12 @@
         {
           "region": "CN-mainland",
           "platform": "咪咕视频",
-          "status": "tbd",
+          "status": "scheduled",
           "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
-          "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "updatedAt": "2026-08-16",
+          "note": "英超官方版权公告列明中国大陆版权平台为咪咕；本条表示赛事版权平台，具体场次节目排期仍需赛前复核。",
+          "sourceKind": "official-rights",
+          "mediaType": "video"
         },
         {
           "region": "CN-mainland",
@@ -1558,7 +1760,9 @@
           "status": "tbd",
           "source": "用户提供的 WorkBuddy 参考海报（截至 2026-08-05）",
           "updatedAt": "2026-08-09",
-          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。"
+          "note": "未取得中国大陆逐场官方排期，暂不作为已确认渠道展示。",
+          "mediaType": "video",
+          "sourceKind": "listing-reference"
         }
       ],
       "source": "https://www.premierleague.com/en/news/4675132/all-of-arsenals-fixtures-for-202627-premier-league-season",

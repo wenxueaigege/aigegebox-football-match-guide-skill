@@ -19,7 +19,8 @@ STATUS_VALUES = {
     "cancelled",
     "unconfirmed",
 }
-BROADCAST_STATUS_VALUES = {"confirmed", "scheduled", "tbd", "changed"}
+BROADCAST_STATUS_VALUES = {"confirmed", "scheduled", "recheck", "pending", "tbd", "changed"}
+MEDIA_TYPE_VALUES = {"video", "audio", "text", "interactive", "unknown"}
 COMPETITION_TYPES = {
     "domestic-league",
     "domestic-cup",
@@ -59,6 +60,22 @@ def infer_competition_type(name: str) -> str:
     return "domestic-league"
 
 
+def infer_media_type(raw: dict[str, Any]) -> str:
+    explicit = clean(raw.get("mediaType")).lower()
+    if explicit in MEDIA_TYPE_VALUES:
+        return explicit
+    searchable = " ".join(
+        clean(raw.get(field)) for field in ("platform", "channel", "note")
+    ).lower()
+    if "互动" in searchable:
+        return "interactive"
+    if any(token in searchable for token in ("图文", "文字", "比分", "数据", "赛况")):
+        return "text"
+    if any(token in searchable for token in ("视频", "cctv5", "cctv5+", "央视体育", "电视")):
+        return "video"
+    return "unknown"
+
+
 def normalize_broadcast(raw: Any, parent_updated_at: str) -> dict[str, str]:
     if isinstance(raw, str):
         return {
@@ -66,7 +83,12 @@ def normalize_broadcast(raw: Any, parent_updated_at: str) -> dict[str, str]:
             "platform": raw.strip(),
             "channel": "",
             "status": "tbd",
+            "mediaType": "unknown",
+            "sourceKind": "",
+            "sourceTier": "",
             "source": "",
+            "sourceUrl": "",
+            "evidence": "",
             "updatedAt": parent_updated_at,
             "note": "未提供官方确认来源",
         }
@@ -74,12 +96,18 @@ def normalize_broadcast(raw: Any, parent_updated_at: str) -> dict[str, str]:
     status = clean(raw.get("status")) or "tbd"
     if status not in BROADCAST_STATUS_VALUES:
         status = "tbd"
+    media_type = infer_media_type(raw)
     return {
         "region": clean(raw.get("region")) or "CN-mainland",
         "platform": clean(raw.get("platform")),
         "channel": clean(raw.get("channel")),
         "status": status,
+        "mediaType": media_type,
+        "sourceKind": clean(raw.get("sourceKind")),
+        "sourceTier": clean(raw.get("sourceTier")),
         "source": clean(raw.get("source")),
+        "sourceUrl": clean(raw.get("sourceUrl")) or clean(raw.get("source")),
+        "evidence": clean(raw.get("evidence")),
         "updatedAt": clean(raw.get("updatedAt")) or parent_updated_at,
         "note": clean(raw.get("note")),
     }

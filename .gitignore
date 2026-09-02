@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 *.log
+**/season-poster-4x.png
 试运行结果/
 输出/
 .env

@@ -10,7 +10,7 @@
     {
       "file": "season-poster-4x.png",
       "width": 4320,
-      "height": 16172,
+      "height": 15900,
       "scale": 4
     }
   ],
@@ -30,6 +30,29 @@
     "crestSource": "https://resources.premierleague.com/premierleague25/badges-alt/3.svg",
     "crestSourcePage": "https://www.premierleague.com/en/clubs/3/arsenal/overview",
     "crestRightsNote": "Arsenal crest is a protected club trademark. Confirm permission before public or commercial distribution.",
+    "competitionSpecs": [
+      {
+        "name": "EFL Cup",
+        "competitionType": "league-cup",
+        "section": "cup",
+        "layout": "paired",
+        "showPending": true
+      },
+      {
+        "name": "FA Cup",
+        "competitionType": "domestic-cup",
+        "section": "cup",
+        "layout": "paired",
+        "showPending": true
+      },
+      {
+        "name": "UEFA Champions League",
+        "competitionType": "continental",
+        "section": "cup",
+        "layout": "split-rows",
+        "showPending": true
+      }
+    ],
     "competitionLabels": {
       "domestic-league": "英超联赛",
       "continental": "欧战",
@@ -37,19 +60,32 @@
     }
   },
   "season": "2026/27",
-  "lastCheckedAt": "2026-08-08",
-  "asOfDate": "2026-08-08",
-  "qrUrl": "http://www.wenxueaigege.com?from=football-match-guide",
+  "lastCheckedAt": "2026-09-02",
+  "asOfDate": "2026-09-02",
+  "layout": "monthly",
+  "fixtureFreshness": {
+    "fresh": true,
+    "checkedAt": "2026-09-02",
+    "asOfDate": "2026-09-02",
+    "blockingIssues": [],
+    "warnings": [],
+    "recentSourceCount": 5
+  },
+  "qrUrl": "http://www.wenxueaigege.com",
   "qrUrlProvided": true,
   "qrRendered": true,
+  "qrMode": "default",
+  "qrDisabledReason": "",
   "qrPlacement": {
     "seasonPoster": "header-top-right"
   },
+  "footerUrl": "http://www.wenxueaigege.com",
+  "footerLabel": "格格的工具箱",
   "crest": {
     "asset": "assets/arsenal-crest-official.svg",
     "source": "https://resources.premierleague.com/premierleague25/badges-alt/3.svg",
     "preserveAspectRatio": true,
     "rightsNote": "Arsenal crest is a protected club trademark. Confirm permission before public or commercial distribution."
   },
-  "note": "本 Skill 只生成完整赛季长图；SVG 为矢量母版，默认同时生成 4 倍 PNG。二维码由 Skill 自带的标准库编码器生成。"
+  "note": "本 Skill 只生成完整赛季长图；SVG 为矢量母版，默认同时生成 4 倍 PNG。默认二维码指向 http://www.wenxueaigege.com，只有用户明确选择不挂链接时才关闭。"
 }

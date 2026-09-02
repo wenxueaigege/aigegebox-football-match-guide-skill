@@ -9,6 +9,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from poster.broadcasts import display_video_broadcasts, filter_reason, is_official_source
+
 
 def check(payload: dict[str, Any]) -> dict[str, Any]:
     fixtures = payload.get("fixtures", [])
@@ -16,6 +18,12 @@ def check(payload: dict[str, Any]) -> dict[str, Any]:
     broadcast_confirmed = 0
     broadcast_scheduled = 0
     broadcast_pending = 0
+    video_displayed = 0
+    official_video = 0
+    reference_video = 0
+    recheck_video = 0
+    excluded_non_video = 0
+    excluded_reasons: Counter[str] = Counter()
     for fixture in fixtures:
         if not isinstance(fixture, dict):
             continue
@@ -43,6 +51,15 @@ def check(payload: dict[str, Any]) -> dict[str, Any]:
                 broadcast_scheduled += 1
             else:
                 broadcast_pending += 1
+            reason = filter_reason(broadcast)
+            if reason and reason not in {"pending", "other-region"}:
+                excluded_non_video += 1
+                excluded_reasons[reason] += 1
+        selected = display_video_broadcasts(fixture)
+        video_displayed += len(selected)
+        official_video += sum(1 for item in selected if is_official_source(item))
+        reference_video += sum(1 for item in selected if not is_official_source(item))
+        recheck_video += sum(1 for item in selected if item.get("status") == "recheck")
     expected = set(payload.get("expectedCompetitions", []) or [])
     found = set(competitions)
     pending_competitions = sorted(expected - found)
@@ -62,8 +79,15 @@ def check(payload: dict[str, Any]) -> dict[str, Any]:
         "broadcastsConfirmed": broadcast_confirmed,
         "broadcastsScheduled": broadcast_scheduled,
         "broadcastsPending": broadcast_pending,
+        "videoBroadcastsDisplayed": video_displayed,
+        "officialVideoChannels": official_video,
+        "referenceVideoChannels": reference_video,
+        "recheckVideoChannels": recheck_video,
+        "excludedNonVideoBroadcasts": excluded_non_video,
+        "excludedReasons": dict(sorted(excluded_reasons.items())),
         "lastCheckedAt": payload.get("lastCheckedAt", ""),
         "sourceMode": payload.get("sourceMode", ""),
+        "broadcastRefresh": payload.get("broadcastRefresh", {}),
     }
 
 

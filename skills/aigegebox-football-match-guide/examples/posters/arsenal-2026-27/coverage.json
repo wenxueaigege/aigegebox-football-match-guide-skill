@@ -68,19 +68,28 @@
     "UEFA Champions League": {
       "type": "continental",
       "total": 17,
-      "confirmed": 0,
-      "pending": 17
+      "confirmed": 8,
+      "pending": 9
     }
   },
   "fixtureCount": 72,
   "fixtureStatusCounts": {
-    "confirmed": 4,
+    "confirmed": 12,
     "scheduled": 39,
-    "tbd": 29
+    "tbd": 21
   },
   "broadcastsConfirmed": 0,
-  "broadcastsScheduled": 92,
-  "broadcastsPending": 29,
-  "lastCheckedAt": "2026-08-08",
-  "sourceMode": "official-plus-user-reference"
+  "broadcastsScheduled": 49,
+  "broadcastsPending": 73,
+  "videoBroadcastsDisplayed": 47,
+  "officialVideoChannels": 46,
+  "referenceVideoChannels": 1,
+  "recheckVideoChannels": 0,
+  "excludedNonVideoBroadcasts": 2,
+  "excludedReasons": {
+    "interactive": 2
+  },
+  "lastCheckedAt": "2026-09-02",
+  "sourceMode": "official-fixtures-plus-video-rights-and-listing-reference",
+  "broadcastRefresh": {}
 }
