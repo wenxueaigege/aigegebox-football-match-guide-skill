@@ -4,6 +4,10 @@
 
 **English summary:** An agent skill for organizing a men's first-team football season schedule, verifying mainland-China broadcast information, and rendering a team-branded fixture poster with a coverage report.
 
+**先看一份实际输出**　[阿森纳赛季海报](skills/aigegebox-football-match-guide/examples/posters/arsenal-2026-27/poster-preview.png) · [赛事覆盖与核验记录](skills/aigegebox-football-match-guide/examples/posters/arsenal-2026-27/coverage.json)
+
+这张图最后核验于 2026-09-02，只展示排版与当时已知的比赛。要看接下来的比赛，请按下方提示重新查询官方赛程和转播安排。旧快照未通过时效检查时，先补查来源；只改日期无法更新赛程。
+
 ## 它解决什么问题
 
 一支球队的联赛、国内杯赛、欧战、超级杯和友谊赛往往分散在不同来源，转播渠道也不统一。这个 Skill 会根据球队、赛季和地区，整理可确认的比赛，标注赛事分类、比赛时间、场地、主客场和中国大陆转播信息，并按月份统一生成适合保存和分享的完整赛季长图。
@@ -27,7 +31,7 @@ $aigegebox-football-match-guide
 
 ## 安装
 
-当前本地版本为 `1.2.1`。此前 `1.0.1` 使用的目录 `skills/football-match-guide/` 已迁移为下面的新路径；旧路径只保留迁移说明，不再作为可安装 Skill。
+如需复现特定版本，请查看 [v1.2.1 标签](https://github.com/wenxueaigege/aigegebox-football-match-guide-skill/tree/v1.2.1)。以下命令安装主分支。此前 `1.0.1` 使用的目录 `skills/football-match-guide/` 已迁移为下面的新路径；旧路径只保留迁移说明，不再作为可安装 Skill。
 
 通过 Codex Skill Installer 安装：
 
@@ -107,9 +111,9 @@ zip -r ~/Desktop/aigegebox-football-match-guide-qwen.zip \
 
 | 球队 | 示例状态 | 文件 |
 | --- | --- | --- |
-| 阿森纳 | 已有完整赛程示例和海报预览 | [`JSON`](skills/aigegebox-football-match-guide/examples/arsenal-2026-27-real-2026-08-09.json) · [`海报预览`](skills/aigegebox-football-match-guide/examples/posters/arsenal-2026-27/poster-preview.png) |
-| 皇家马德里 | 已有赛程示例和海报预览 | [`JSON`](skills/aigegebox-football-match-guide/examples/real-madrid-2026-27-2026-08-08.json) · [`海报预览`](skills/aigegebox-football-match-guide/examples/posters/real-madrid-2026-27/poster-preview.png) |
-| 拜仁慕尼黑 | 官方当前快照和海报预览 | [`JSON`](skills/aigegebox-football-match-guide/examples/bayern-munich-2026-27-2026-08-09.json) · [`海报预览`](skills/aigegebox-football-match-guide/examples/posters/bayern-munich-2026-27/poster-preview.png) |
+| 阿森纳 | 历史样例 · 2026-09-02 核验 | [`JSON`](skills/aigegebox-football-match-guide/examples/arsenal-2026-27-real-2026-08-09.normalized.json) · [`海报预览`](skills/aigegebox-football-match-guide/examples/posters/arsenal-2026-27/poster-preview.png) |
+| 皇家马德里 | 历史样例 · 2026-08-08 核验 | [`JSON`](skills/aigegebox-football-match-guide/examples/real-madrid-2026-27-2026-08-08.json) · [`海报预览`](skills/aigegebox-football-match-guide/examples/posters/real-madrid-2026-27/poster-preview.png) |
+| 拜仁慕尼黑 | 历史样例 · 2026-08-09 核验 | [`JSON`](skills/aigegebox-football-match-guide/examples/bayern-munich-2026-27-2026-08-09.json) · [`海报预览`](skills/aigegebox-football-match-guide/examples/posters/bayern-munich-2026-27/poster-preview.png) |
 
 示例海报使用同一套确定性排版脚本生成；阿森纳和皇马复用已经验证过的输出，拜仁用于验证德甲、德国杯和超级杯等赛事配置。未公布的欧冠赛程和中国大陆转播信息会明确显示“待定”。
 
@@ -154,6 +158,8 @@ Skill 规则、渲染器和球队资料分开维护。球队档案、官方队�
 海报生成不会自动修改 Skill、GitHub 或公共资料库。只有用户明确同意后，才会生成脱敏候选资料包；候选包不包含二维码网址、署名、IP、本地路径、账号或聊天上下文，并且必须经过人工审核后才进入公开资料库。服务器受控提交接口由“格格的工具箱”主线程单独建设，本 Skill 不负责部署。
 
 ## 反馈与来源标记
+
+注意：`--no-qr` 只关闭二维码，页脚仍有默认网址。要在不允许网址的平台分享，请先检查成图，不要直接发布。
 
 欢迎通过 GitHub Issues 反馈数据遗漏、排版问题或新的球队需求。每次生成前，Skill 只先确认两件事：球队，以及是否挂链接。选择“是”后再填写二维码目标网址、底部显示网址和署名；只给一个网址时二维码和底部默认使用同一网址。选择“否”时使用 `--no-qr`，不放二维码。历史上带 `from=football-match-guide` 的链接继续兼容；当前默认二维码使用 `http://www.wenxueaigege.com`。脚本参数仍支持 `--qr-url`、`--footer-url` 和 `--footer-label` 分别控制细节。
 
